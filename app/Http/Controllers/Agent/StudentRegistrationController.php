@@ -112,7 +112,7 @@ class StudentRegistrationController extends Controller
                     // Spot is physically empty. Check for pending reservations.
                     $pending = User::where('intended_parent_node_id', $currentNode->id)
                                 ->where('intended_position', $position)
-                                ->where('admission_status', ['Pending Payment', 'Pending Approval'])
+                                ->whereIn('admission_status', ['Pending Payment', 'Pending Approval'])
                                 ->exists();
                     
                     if ($pending) {
@@ -124,11 +124,19 @@ class StudentRegistrationController extends Controller
                     break; // Found our spot!
                 }
 
-                // Spot is occupied. Drop down to the occupant's equivalent Sub-Node.
+                // Spot is occupied. Drop down to the occupant's node.
                 $occupantUser = $childNode->user;
-                $currentNode = in_array($validated['line'], ['G1', 'G2']) 
-                    ? $occupantUser->nodes()->where('account_type', 'Sub_A')->first() 
-                    : $occupantUser->nodes()->where('account_type', 'Sub_B')->first();
+                
+                // G1 and G3 always fall down the EXTREME LEFT of the sub-tree (Sub_A -> Left)
+                // G2 and G4 always fall down the EXTREME RIGHT of the sub-tree (Sub_B -> Right)
+                if (in_array($validated['line'], ['G1', 'G3'])) {
+                    $currentNode = $occupantUser->nodes()->where('account_type', 'Sub_A')->first();
+                    $position = 'Left';
+                } else { 
+                    // G2 and G4 lines
+                    $currentNode = $occupantUser->nodes()->where('account_type', 'Sub_B')->first();
+                    $position = 'Right';
+                }
             }
         }
 

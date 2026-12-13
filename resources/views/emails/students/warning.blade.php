@@ -24,6 +24,7 @@
     <div class="wrapper">
         <div class="card">
             <div class="header">
+                <img src="{{ asset('images/logo.png') }}" alt="Wearefirst Business Journey" style="height: 50px; width: auto; margin-bottom: 10px; display: block; margin-left: auto; margin-right: auto;">
                 <h1>WEAREFIRST</h1>
                 <p>Action Required</p>
             </div>

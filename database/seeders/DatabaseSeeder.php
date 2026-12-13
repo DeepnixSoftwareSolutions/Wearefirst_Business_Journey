@@ -53,7 +53,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name' => 'Accountant',
             'email' => 'hansifedo2000@gmail.com',
-            'nic' => '200061202510',
+            'nic' => 'WBJACCOUNTANT0001',
             'phone' => '0700000002',
             'role' => 'Accountant',
             'password' => Hash::make('AccountantPass123'),

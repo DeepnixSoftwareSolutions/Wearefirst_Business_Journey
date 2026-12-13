@@ -21,6 +21,7 @@
     <div class="wrapper">
         <div class="card">
             <div class="header">
+                <img src="{{ asset('images/logo.png') }}" alt="Wearefirst Business Journey" style="height: 50px; width: auto; margin-bottom: 10px; display: block; margin-left: auto; margin-right: auto;">
                 <h1>WEAREFIRST</h1>
                 <p>Registration Received</p>
             </div>
@@ -31,12 +32,7 @@
                 <div style="font-size: 12px; color: #64748b; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
                     Assigned Student ID: WSRN<span style="color: #0284c7; font-size: 14px; background-color: #f0f9ff; padding: 2px 8px; border-radius: 4px; border: 1px solid #bae6fd;">{{ str_pad($student->member_id, 4, '0', STR_PAD_LEFT) }}</span>
                 </div>
-                <p style="color: #475569; font-size: 15px; margin-bottom: 0;">Congratulations on taking your first step! Wearefirst Business Journey Crypto Trading Course Your sponsoring agent has successfully submitted your registration profile into our secure network.</p>
-
-                <div class="info-box">
-                    <strong>What happens next?</strong><br>
-                    Our Finance Department is currently reviewing your initial admission payment. Once verified, your spot in the network will be officially locked in, and you will receive your official receipt via email.
-                </div>
+                <p style="color: #475569; font-size: 15px; margin-bottom: 0;">Congratulations on taking your first step! Wearefirst Business Journey Crypto Trading Course. Your sponsoring agent has successfully submitted your registration profile into our secure network.</p>
             </div>
         </div>
         <div class="footer">
